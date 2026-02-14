@@ -1,6 +1,6 @@
-## Minimum Required Equipment
+# Minimum Required Equipment
 
-### Computer / Host System
+## Computer / Host System
 
 A “good enough” computer is one that can reliably handle real-time DSP, scheduling, and I/O without excessive latency.
 
@@ -23,14 +23,14 @@ Minimum practical requirements:
 
 Real-time scheduling and CPU frequency scaling may significantly affect performance. Systems with aggressive power saving features should be configured accordingly. Plan a Serial console or remote access (SSH) for headless operation.
 
-### Operating System
+## Operating System
 
 - Tested with recent stable Debian releases
 - Other Linux distributions may work but are not documented yet
 
 The documentation and examples assume a Debian-based system layout, package names, and tooling.
 
-### SDR Hardware list
+## SDR Hardware list
 
 | Hardware         | Supported | Notes |
 |------------------|-----------|-------|
@@ -43,7 +43,7 @@ The documentation and examples assume a Debian-based system layout, package name
 | **BladeRF**      | ⚠️        | Expected to be compatible from a hardware perspective, but not implemented yet. Proof-of-concept [here](https://github.com/sg217/tetra-bluestation/tree/feature/bladerf) |
 
 
-### Recommended accessories
+## Recommended accessories
 
 Having a way to check the transmitted RF signal is vital. A spectrum analyser is a good thing, but an RTL-SDR will actually give you more information. 
 Recommended software: 
@@ -52,11 +52,11 @@ Recommended software:
 A similar SDR# setup is possible.
 
 
-## Licensing and Regulatory Compliance
+# Licensing and Regulatory Compliance
 
 Operating a TETRA base station involves **radio transmission**, and therefore falls under national and international telecommunications regulations. Users are solely responsible for ensuring that their use of *tetra-bluestation* complies with all applicable laws and licensing requirements.
 
-### General Responsibilities
+## General Responsibilities
 
 - Ensure you are legally permitted to transmit on the selected frequencies.
 - Use only power levels, bandwidths, and emission types allowed by your license.
@@ -65,7 +65,7 @@ Operating a TETRA base station involves **radio transmission**, and therefore fa
 
 This software is provided for **research, experimentation, and educational use**. It does not grant any right to transmit on licensed or protected spectrum.
 
-### Amateur (HAM) Radio Use
+## Amateur (HAM) Radio Use
 
 For licensed radio amateurs:
 
@@ -78,7 +78,7 @@ For licensed radio amateurs:
 - Ensure that your transmissions do not cause interference to other amateur services.
 - Always verify local rules before transmitting.
 
-### Experimental and Research Use
+## Experimental and Research Use
 
 For security research and protocol experimentation:
 
@@ -87,13 +87,13 @@ For security research and protocol experimentation:
 - Avoid over-the-air transmission unless explicitly licensed or authorized.
 - Be aware that decoding, impersonation, or simulation of real networks may be regulated or restricted.
 
-### Commercial and Public Safety Spectrum
+## Commercial and Public Safety Spectrum
 
 TETRA is widely used in **commercial, government, and public safety networks**.
 
 - **Never transmit** on frequencies allocated to operational TETRA networks without explicit authorization.
 - Unauthorized transmission on these bands may disrupt critical services and can result in severe legal consequences.
 
-### Disclaimer
+## Disclaimer
 
 The authors and contributors of *tetra-bluestation* assume **no responsibility** for improper or unlawful use of this software. All transmissions are performed at the user’s own risk and responsibility.
