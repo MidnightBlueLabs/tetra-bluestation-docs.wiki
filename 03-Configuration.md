@@ -78,7 +78,7 @@ The following table only lists generic settings, that will vary by device.
 | `rx_gain_*` | `18.0 – 50.0` | Float (dB) | RX gain stages depend on hardware. |
 | `tx_gain_*` | `3.0 – 35.0` | Float (dB) | TX gain stages depend on hardware. |
 
-## [net_info]: Network Information
+# [net_info]: Network Information
 
 | Parameter | Default / Example | Possible Values | Notes |
 |----------|-------------------|-----------------|-------|
@@ -86,7 +86,7 @@ The following table only lists generic settings, that will vary by device.
 | `mnc` | `1337` | Integer (2–3 digits) | Mobile Network Code. Use only assigned or permitted values. |
 
 
-## [cell_info]: Cell Information
+# [cell_info]: Cell Information
 
 | Parameter | Default / Example | Possible Values | Notes |
 |----------|-------------------|-----------------|-------|
@@ -140,3 +140,28 @@ Optional Cell Parameters (Broadcast & Mobility)
 | `ts_reserved_frames` | `0` | Integer | Reserved frames for timeslot allocation. |
 | `u_plane_dtx` | `false` | `true`, `false` | Enables user-plane DTX. |
 | `frame_18_ext` | `false` | `true`, `false` | Frame 18 extension support. |
+
+
+# [brew]: Brew (TETRA Homebrew Protocol) — Experimental
+
+> ⚠️ **Important**
+>
+> This section originates from a **fork** and is **not officially supported** by the main TETRA BlueStation project.
+> The implementation is experimental, incomplete, and **subject to rapid change without notice**.
+> Configuration keys, behavior, and protocol compatibility may change at any time.
+>
+> Use at your own risk.
+>
+
+| Parameter | Default / Example | Possible Values | Notes |
+|----------|--------------------|-----------------|-------|
+| `enabled` | `false` | `true`, `false` | Enables Brew protocol support when set to `true`. |
+| `host` | System-dependent | String: Hostname or IP address | Brew server address. |
+| `port` | `3003` | Integer (TCP port) | Brew server port. |
+| `tls` | `true` | `true`, `false` | TLS is required (`wss://` / `https://`). |
+| `user_agent` | `"TETRAHS/012345"` | String | Required. Format must be `TETRAHS/XXXXXX`. |
+| `username` | _none_ | String | HTTP Digest auth username (required when enabled). For TPC: DMRID (plus optional SSID) |
+| `password` | _none_ | String | HTTP Digest auth password (required when enabled). For TPC: hotspot password |
+| `issi` | _none_ | Integer | ISSI used to register with the server. For TPC: DMRID |
+| `groups` | `[9, 91]` | Array of integers | Group IDs (GSSIs) to affiliate with; talkgroups this BTS connect to through Brew. |
+| `reconnect_delay_secs` | `15` | Integer (seconds) | Delay before reconnect attempts after disconnect. |
