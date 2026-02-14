@@ -1,3 +1,12 @@
+Cloning steps
+
+Installing deps (soapy, and sxceiver-specific stuff)
+
+Building with cargo
+
+Configuration (maybe send to another page?)
+
+Starting bluestation
 
 ## Basic usage example
 **DISCLAIMER**: transmitting RF signals is only allowed under strict conditions and generally require a license. Make sure to comply with your local laws. 
