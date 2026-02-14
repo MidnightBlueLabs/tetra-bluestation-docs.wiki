@@ -1,9 +1,12 @@
 ## Basic usage example
-- Make a release build and start the base station stack. 
+
+```bash
+./target/release/tetra-bluestation ./example_config.toml
 ```
-./target/release/tetra-bluestation ./example_bs_config.toml
-```
-- You may want to run the applicaton as real-time for improved scheduling
-```
+
+For improved scheduling stability (lower jitter), you can run the process with a real-time priority using chrt:
+```bash
 chrt 99 ./target/release/tetra-bluestation ./example_bs_config.toml
 ```
+Note: Real-time scheduling typically requires elevated privileges and appropriate system limits/capabilities.
+
