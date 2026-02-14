@@ -1,3 +1,5 @@
+
+
 All aspects of tetra-bluestation are configured through a single toml file. A template is present in the **example_config** folder.
 
 Make a working copy: 
@@ -9,6 +11,15 @@ Open the config file with your favorite file editor:
 ```bash
 nano config.toml
 ```
+
+**TL;DR:** for proper operation, you must change the following values from default: 
+* `tx_freq` : match your desired Tx frequency
+* `rx_freq` : match your desired Rx frequency
+* Uncomment the relevant SDR platform you're using ([phy_io.soapysdr.iocfg_*]). Leave the default values for less headache. Comment out the ones you aren't using. 
+* Replace `mcc` and `mnc` with your network's values (examples: TETRAPACK uses MCC 901, MNC 9999. Tmo.services uses MCC 901, MNC 9998à.
+* `main_carrier` : change value to match the Tx frequency downlink (see calculation procedure in the notes below).
+
+
 
 
 The configuration is split in multiple sections:
@@ -70,7 +81,7 @@ The following table only lists generic settings, that will vary by device.
 
 | Parameter | Default / Example | Possible Values | Notes |
 |----------|-------------------|-----------------|-------|
-| `mcc` | `204` | Integer (3 digits) | Mobile Country Code. Must correspond to actual country. |
+| `mcc` | `204` | Integer (3 digits) | Mobile Country Code. Use only assigned or permitted values. |
 | `mnc` | `1337` | Integer (2–3 digits) | Mobile Network Code. Use only assigned or permitted values. |
 
 
@@ -79,13 +90,31 @@ The following table only lists generic settings, that will vary by device.
 | Parameter | Default / Example | Possible Values | Notes |
 |----------|-------------------|-----------------|-------|
 | `freq_band` | `4` | `1–5` (band-dependent) | `4` corresponds to the 400 MHz TETRA band. |
-| `main_carrier` | `1521` | Integer | Carrier index; multiplied by 25 kHz to derive frequency. |
+| `main_carrier` | `1521` | Integer | Carrier index; see note below for calculation. |
 | `duplex_spacing` | `4` | Band-dependent integer | `4` = 5 MHz spacing in 400 MHz band. |
 | `custom_duplex_spacing` | _disabled_ | Integer (Hz) | Non-standard duplex spacing; requires radio support. |
 | `freq_offset` | `0` | `0`, `±6250`, `12500` | Frequency offset in Hz per ETSI specification. |
 | `reverse_operation` | `false` | `true`, `false` | Controls UL/DL ordering. |
 | `location_area` | `2` | Integer | Location Area Identifier (LAI). |
 | `colour_code` | `1` | `0–3` | Distinguishes adjacent cells on same frequency. |
+
+> **Main carrier (N) calculation**
+
+> `main_carrier = (DL_frequency_Hz - base_frequency_Hz - freq_offset_Hz) / 25_000`
+
+> Where (per ETSI TS 100 392-15):
+> - `base_frequency_Hz` is the **reference/base frequency for the selected band**
+> - `freq_offset_Hz` is one of: `-6250`, `0`, `+6250`, `+12500`
+
+> **Example (freq_band = 4, base/reference = 400 MHz)**
+
+> - `base_frequency_Hz = 400 000 000`
+> - `DL_frequency_Hz   = 438 025 000`
+> - `freq_offset_Hz    = 0`
+
+> `(438 025 000 - 400 000 000 - 0) / 25 000 = 1521`
+> So:
+> `main_carrier = 1521`
 
 Optional Cell Parameters (Broadcast & Mobility)
 
