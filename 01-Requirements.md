@@ -19,7 +19,7 @@ Minimum practical requirements:
 - Storage:  
   - SSD or fast SD card (slow storage can cause startup or logging issues)
 - USB:  
-  - Stable USB 2.0/3.0 connectivity for SDR hardware
+  - Stable USB 2.0/3.0 connectivity for SDR hardware. 
 
 Real-time scheduling and CPU frequency scaling may significantly affect performance. Systems with aggressive power saving features should be configured accordingly. Plan a Serial console or remote access (SSH) for headless operation.
 
@@ -45,7 +45,7 @@ The documentation and examples assume a Debian-based system layout, package name
 
 ## Recommended accessories
 
-Having a way to check the transmitted RF signal is vital. A spectrum analyser is a good thing, but an RTL-SDR will actually give you more information. 
+Having a way to check the transmitted RF signal is vital. A spectrum analyzer is a good thing, but an RTL-SDR will actually give you more information. 
 Recommended software: 
 - [SDR++](https://www.sdrpp.org/): general-purpose SDR receiver software
 - [SDRpp-tetra-demodulator](https://github.com/cropinghigh/sdrpp-tetra-demodulator): SDR++ TETRA demod plugin
