@@ -10,21 +10,6 @@ Currently WIP, expect more updates to come soon!
 
 This is a FOSS TETRA stack aimed at providing an extensible basis for TETRA experimentation and research. At this point, the code is pre-alpha. The stack can serve an infrastructure signal, and a properly configured real-world MS is able to receive the emitted downlink signal, connect to it, and attach to talkgroups. All other functionality, including voice calls, is currently not implemented, although parsing code for most TETRA protocol messages is already present. 
 
-## Basic usage example
-**DISCLAIMER**: transmitting RF signals is only allowed under strict conditions and generally require a license. Make sure to comply with your local laws. 
-
-- Connect a USRP, LimeSDR, LimeSDR Mini or sxceiver through USB
-- Edit `example_bs_config.toml` and configure the properties of the network. The TOML format supports comments, making it easy to document your settings. Importantly, set the tx (downlink) and rx (uplink) frequencies, and make sure the `cell_info` values reflect these chosen frequencies. 
-- Make a release build and start the base station stack. 
-```
-cargo build --release
-./target/release/tetra-bluestation ./example_bs_config.toml
-```
-- You may want to run the applicaton as real-time for improved scheduling
-```
-chrt 99 ./target/release/tetra-bluestation ./example_bs_config.toml
-```
-
 ## TETRALIB design
 
 Firstly, the project constists of modules corresponding to all TETRA components as defined in the standard. These are referred to as *entities* and are:
