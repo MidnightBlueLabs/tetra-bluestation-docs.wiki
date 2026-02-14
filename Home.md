@@ -23,10 +23,3 @@ This is a FOSS TETRA stack aimed at providing an extensible basis for TETRA expe
 > Do not rely on it for production use, safety-critical systems, or operational networks.
 >
 > If you encounter unexpected behavior, consult the source code and recent commits first, and feel free to report issues or contribute improvements.
-
-
-## Acknowledgements
-
-- Thanks to Harald Welte and the osmocom crew for their amazing initial work on osmocom-tetra, without which this project would not have existed. 
-- Many thanks to Tatu Peltola, who graciously augmented rust-soapysdr with the required timestamping functionality to facilitate robust rx/tx, and also provided a rust-native Viterbi encoder/decoder class used in the LMAC. 
-- Thanks to Stichting NLnet, who agreed on allocating a part of the [RETETRA3 project](https://nlnet.nl/project/RETETRA3/) grant to the implementation of FOSS software for TETRA. 
